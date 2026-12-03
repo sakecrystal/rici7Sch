@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>ワンクリックプリセット一覧の管理ダイアログボックス（プリンターのプロパティ） (Manage One Click Preset List Dialog Box (Printer Properties))</summary>
-    public class idh_dmanage_oneclick_advancedModel : TopicPageModel
+    public class IDH_DMANAGE_ONECLICK_ADVANCEDModel : TopicPageModel
     {
         public override string TopicId => "idh_dmanage_oneclick_advanced";
         public override string SourceFile => "HTMLFILE/idh_dmanage_oneclick_advanced.htm";

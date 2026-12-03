@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>印刷方法/コードのダイアログ設定ダイアログボックス (Job Type/Code Dialog Settings Dialog Box)</summary>
-    public class idh_dadvanced_printingModel : TopicPageModel
+    public class IDH_DADVANCED_PRINTINGModel : TopicPageModel
     {
         public override string TopicId => "idh_dadvanced_printing";
         public override string SourceFile => "HTMLFILE/idh_dadvanced_printing.htm";

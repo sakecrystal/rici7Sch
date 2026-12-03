@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>インクを節約して印刷する (Saving on Ink When Printing)</summary>
-    public class idh_how_inksaveModel : TopicPageModel
+    public class IDH_HOW_INKSAVEModel : TopicPageModel
     {
         public override string TopicId => "idh_how_inksave";
         public override string SourceFile => "HTMLFILE/idh_how_inksave.htm";

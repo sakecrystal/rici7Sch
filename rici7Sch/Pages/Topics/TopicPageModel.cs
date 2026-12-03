@@ -75,10 +75,9 @@ namespace rici7Sch.Pages.Topics
             if (nav is null) return NotFound();
             Navigation = nav;
 
-            RelatedTopics = LinkedTopics.Concat(PopupTopics).Distinct(StringComparer.OrdinalIgnoreCase)
-                .Select(catalog.Find).OfType<TopicInfo>().ToList();
-            ReferencedBy = catalog.ReferencesTo(TopicId)
-                .Where(t => !RelatedTopics.Contains(t)).ToList();
+            RelatedTopics = [.. LinkedTopics.Concat(PopupTopics).Distinct(StringComparer.OrdinalIgnoreCase)
+                .Select(catalog.Find).OfType<TopicInfo>()];
+            ReferencedBy = [.. catalog.ReferencesTo(TopicId).Where(t => !RelatedTopics.Contains(t))];
             Keywords = catalog.KeywordsFor(TopicId);
 
             ViewData["Title"] = nav.Topic.Title;

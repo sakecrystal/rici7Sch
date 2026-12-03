@@ -159,7 +159,8 @@ def topic_url(tid: str, anchor: str = "") -> str:
 
 
 def class_name(tid: str) -> str:
-    name = PurePosixPath(tid).name
+    # 型名は大文字で始める (IDE1006)。ファイル名が小文字の idh_dcover も IDH_DCOVERModel にする
+    name = PurePosixPath(tid).name.upper()
     name = re.sub(r"[^A-Za-z0-9_]", "_", name)
     return f"{name}Model"
 

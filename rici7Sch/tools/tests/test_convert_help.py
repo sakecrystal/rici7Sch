@@ -14,7 +14,8 @@ import convert_help as ch  # noqa: E402
 class NamingTests(unittest.TestCase):
     def test_class_name_replaces_invalid_characters(self):
         self.assertEqual(ch.class_name("IDH_DDUPLEX"), "IDH_DDUPLEXModel")
-        self.assertEqual(ch.class_name("RPCS/idh-how.x"), "idh_how_xModel")
+        self.assertEqual(ch.class_name("RPCS/idh-how.x"), "IDH_HOW_XModel")
+        self.assertEqual(ch.class_name("idh_dcover"), "IDH_DCOVERModel")
 
     def test_namespace_follows_folders(self):
         self.assertEqual(ch.namespace("IDH_DDUPLEX"), "rici7Sch.Pages.Topics")

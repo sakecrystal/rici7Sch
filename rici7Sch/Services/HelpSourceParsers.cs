@@ -58,20 +58,20 @@ namespace rici7Sch.Services
             {
                 try
                 {
-                    return XDocument.Parse(text).Descendants()
+                    return [.. XDocument.Parse(text).Descendants()
                         .Where(e => e.Attribute("name") is not null || e.Element("term") is not null)
                         .Select(e => new GlossaryTerm(
                             (string?)e.Attribute("name") ?? (string?)e.Element("term") ?? "",
                             (string?)e.Element("definition") ?? e.Value))
-                        .Where(t => t.Term.Length > 0).OrderBy(t => t.Term).ToList();
+                        .Where(t => t.Term.Length > 0).OrderBy(t => t.Term)];
                 }
                 catch (System.Xml.XmlException) { return []; }
             }
-            return text.Split('\n')
+            return [.. text.Split('\n')
                 .Select(l => l.Split('\t', 2))
                 .Where(p => p.Length == 2)
                 .Select(p => new GlossaryTerm(p[0].Trim(), p[1].Trim()))
-                .OrderBy(t => t.Term).ToList();
+                .OrderBy(t => t.Term)];
         }
 
         /// <summary>.brs: XML 形式 (&lt;browsesequence name=..&gt;&lt;item url=..&gt;) を読む。空の場合は 0 件。</summary>
@@ -82,16 +82,14 @@ namespace rici7Sch.Services
             if (text.Length == 0 || !text.StartsWith('<')) return [];
             try
             {
-                return XDocument.Parse(text).Descendants()
+                return [.. XDocument.Parse(text).Descendants()
                     .Where(e => e.Name.LocalName.Equals("browsesequence", StringComparison.OrdinalIgnoreCase))
                     .Select(e => new BrowseSequence(
                         (string?)e.Attribute("name") ?? "Sequence",
-                        e.Descendants().Select(i => (string?)i.Attribute("url") ?? (string?)i.Attribute("src"))
+                        [.. e.Descendants().Select(i => (string?)i.Attribute("url") ?? (string?)i.Attribute("src"))
                             .Where(u => u is not null)
                             .Select(u => Path.ChangeExtension(u!.Replace('\\', '/'), null)
-                                .Replace("HTMLFILE/", "", StringComparison.OrdinalIgnoreCase))
-                            .ToList()))
-                    .ToList();
+                                .Replace("HTMLFILE/", "", StringComparison.OrdinalIgnoreCase))]))];
             }
             catch (System.Xml.XmlException) { return []; }
         }

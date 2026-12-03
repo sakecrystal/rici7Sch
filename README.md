@@ -30,12 +30,15 @@ cd rici7Sch && dotnet run      # http://localhost:5276
 
 ### コード分析の警告（VS Code の「問題」パネル）
 
-Visual Studio が「エラー一覧」の「メッセージ」に出す CA1873・CA1826・SYSLIB1045 などのコード分析の診断は、VS Code ではコード上に点線で出るだけで、「問題」パネルには出ません（重大度が「提案」のため）。このプロジェクトでは次の 2 つの設定で、VS Code の「問題」にも出るようにしています。
+Visual Studio が「エラー一覧」の「メッセージ」に出す CA1873・CA1826・SYSLIB1045・IDE0290 などの診断は、VS Code ではコード上に点線で出るだけで、「問題」パネルには出ません（重大度が「提案」のため）。このプロジェクトでは次の 2 つの設定で、VS Code の「問題」にも出るようにしています。
 
 | ファイル | 設定 |
 | --- | --- |
-| `.editorconfig` | 既定で有効なコード分析ルールの重大度を「警告」に上げる（名前付け（Naming）のルールだけは除外。生成されるトピックのクラス名やテスト名に `_` が入るため） |
-| `.vscode/settings.json` | 開いているファイルだけでなく、ソリューション全体の診断を「問題」に出す |
+| `.editorconfig` | 既定で有効なコード分析ルール（CA・SYSLIB）の重大度を「警告」に上げる（名前付け（Naming）のルールだけは除外。生成されるトピックのクラス名やテスト名に `_` が入るため）。コードスタイルのルール（IDE0290 プライマリ コンストラクター、IDE0305 コレクション式など）は、既定が「提案」のものだけを 1 つずつ「警告」に上げる（まとめて上げると、既定で非表示の `var` の使い方などまで警告になるため） |
+| `Directory.Build.props` | `EnforceCodeStyleInBuild` で、コードスタイル（IDE）の警告もビルドで検査する |
+| `.vscode/settings.json` | 開いているファイルだけでなく、ソリューション全体の診断を「問題」に出す。ソース生成（`[GeneratedRegex]` など）を変更のたびにやり直す（`dotnet.server.sourceGeneratorExecution: Automatic`） |
+
+VS Code で `GeneratedRegex` のメソッドに「部分メソッド … には実装部分が必要です（CS8795）」が出たままになるときは、ファイルを保存するかビルドすると消えます。それでも残る場合はコマンドパレット →「Developer: Reload Window」で再読み込みしてください。`rici7Sch.csproj` には、VS Code の中だけで動く `MapGet` 用のソース生成が CS9137 を出さないよう `InterceptorsNamespaces` を指定しています。
 
 警告はビルド（`dotnet build`、VS Code のタスク **build**）の出力にも出ます。GitHub Actions では `-warnaserror` でビルドするため、警告が 1 件でもあると失敗します。
 
@@ -148,7 +151,8 @@ rici7Sch/                        プロジェクト
     images/help/                 画像 (自動コピー)
     lib/bootstrap/
 .github/workflows/test.yml       GitHub Actions: 変換ツールのテスト・生成ファイルの確認・ビルド (警告があれば失敗)・テスト
-.editorconfig                    文字コード・字下げ・コード分析の警告レベル
+.editorconfig                    文字コード・字下げ・コード分析とコードスタイルの警告レベル
+Directory.Build.props            全プロジェクト共通の設定 (コードスタイルをビルドで検査)
 tests/rici7Sch.Tests/             テスト (xUnit)
   Samples/Data/                  テスト用の小さなサンプルデータ (Data/*.json と同じ形式)
 scripts/claude-sessions.sh       古い Claude セッション・残ったアプリの停止
@@ -268,3 +272,5 @@ scripts/claude-sessions.sh stop-app      # 残っている rici7Sch アプリを
 - 2026-12-03: 改善案を反映。検索で全角/半角・ひらがな/カタカナ・大文字/小文字の違いを区別しないように変更（`SearchText.cs`。検索用の索引は起動時に 1 回作成）。資料ページの画像一覧を初回だけ作成して使い回すように変更。セキュリティヘッダーと本番環境の HSTS・HTTPS リダイレクトを追加し、使っていない `UseAuthorization` を削除。変換ツールのテスト（`tools/tests`）と GitHub Actions のワークフローを追加。
 - 2026-12-03: C# の namespace をすべてブロック形式（`namespace X { ... }`）に統一（ページ・テスト・生成されるトピック 140 件）。変換ツールの出力も同じ形式に変更し、形式を検査する `CodeStyleTests` を追加。
 - 2026-12-03: GitHub Actions の各アクションを最新版（Node.js 24 対応）に更新し、ビルドを `-warnaserror` に変更。`.editorconfig` でコード分析の診断を「警告」に上げ、VS Code の「問題」パネルにソリューション全体の診断が出るように設定。出てきた警告（GeneratedRegex への置き換えなど 17 件）を修正。
+- 2026-12-03: VS Code の「問題」に出ていた CS8795（`GeneratedRegex` の実装が見つからない）と CS9137（インターセプターが無効）を解消。ソース生成を変更のたびに実行する設定と、`rici7Sch.csproj` の `InterceptorsNamespaces` を追加。
+- 2026-12-03: `HelpSearch` をプライマリ コンストラクターに変更。Visual Studio が「提案」として出すコードスタイルのルール（IDE0290・IDE0305 など 45 件）を `.editorconfig` で「警告」に上げ、`Directory.Build.props`（`EnforceCodeStyleInBuild`）でビルドでも検査するように変更。出てきた警告を修正（コレクション式・static ローカル関数）し、生成されるトピックのクラス名を大文字で始まる名前に変更（`idh_dcoverModel` → `IDH_DCOVERModel`）。

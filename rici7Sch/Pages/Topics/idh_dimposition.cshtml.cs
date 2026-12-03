@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>面付け (Imposition)</summary>
-    public class idh_dimpositionModel : TopicPageModel
+    public class IDH_DIMPOSITIONModel : TopicPageModel
     {
         public override string TopicId => "idh_dimposition";
         public override string SourceFile => "HTMLFILE/idh_dimposition.htm";

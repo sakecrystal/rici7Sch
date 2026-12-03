@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics.RPCS
 {
     /// <summary>文書の画像を複数の用紙に分けて印刷する（ポスター） (Splitting the Document Image across Multiple Sheets (Poster))</summary>
-    public class idh_how_posterModel : TopicPageModel
+    public class IDH_HOW_POSTERModel : TopicPageModel
     {
         public override string TopicId => "RPCS/idh_how_poster";
         public override string SourceFile => "HTMLFILE/RPCS/idh_how_poster.htm";

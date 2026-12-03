@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>指定ページ/章区切りの詳細ダイアログボックス (Designate/Chapter Details Dialog Box)</summary>
-    public class idh_ddesignateModel : TopicPageModel
+    public class IDH_DDESIGNATEModel : TopicPageModel
     {
         public override string TopicId => "idh_ddesignate";
         public override string SourceFile => "HTMLFILE/idh_ddesignate.htm";

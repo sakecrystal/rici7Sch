@@ -53,5 +53,6 @@ scripts/claude-sessions.sh stop-app        # ポート 5276 を掴んだまま�
 - 変更したら README.md (日本語) も更新し、末尾の「更新履歴」に日付付きで 1 行足す。
 - 変換ツールの出力は決定的。再実行して `git diff` が出たら、生成ファイルが手で編集されたか再生成忘れ (CI でも失敗する)。
 - セキュリティヘッダーは `Program.cs` のミドルウェアで全応答に付ける。CSP は `ehlpdhtm.js`・インラインスクリプトが動かなくなるので付けていない。
-- コード分析の警告は 0 件を保つ (CI は `-warnaserror`)。`.editorconfig` で既定のルールを警告に上げている (Naming は除外)。正規表現は `[GeneratedRegex]` で書く。
+- コード分析・コードスタイルの警告は 0 件を保つ (CI は `-warnaserror`)。`.editorconfig` で CA は既定のルールをカテゴリ単位で警告に上げ (Naming は除外)、IDE は既定が「提案」のルールだけを個別に警告にしている (`category-Style` は既定で非表示のルールまで有効になるので使わない)。`Directory.Build.props` の `EnforceCodeStyleInBuild` でビルドでも検査する。正規表現は `[GeneratedRegex]`、`.ToList()` はコレクション式 `[.. x]`、単純なコンストラクターはプライマリ コンストラクターで書く。
+- 生成されるトピックのクラス名は大文字 (`IDH_DCOVERModel`)。ファイル名・トピック ID は元のまま (小文字のものもある)。
 - 変更後は `dotnet test rici7Sch.slnx` を通す。`GeneratedTopicsTests` は生成された 140 件の PageModel と `Data/topics.json`・本文の食い違いを検出する。

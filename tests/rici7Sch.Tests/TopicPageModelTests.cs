@@ -106,7 +106,7 @@ namespace rici7Sch.Tests
         {
             public override string TopicId => "DUPLEX";
             public override IReadOnlyList<TopicSection> Sections { get; } =
-                Enumerable.Range(0, count).Select(i => new TopicSection($"s{i}", $"S{i}", 2)).ToList();
+                [.. Enumerable.Range(0, count).Select(i => new TopicSection($"s{i}", $"S{i}", 2))];
         }
     }
 }

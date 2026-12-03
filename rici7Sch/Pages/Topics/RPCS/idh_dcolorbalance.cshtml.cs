@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics.RPCS
 {
     /// <summary>カラーバランスタブ (Color Balance Tab)</summary>
-    public class idh_dcolorbalanceModel : TopicPageModel
+    public class IDH_DCOLORBALANCEModel : TopicPageModel
     {
         public override string TopicId => "RPCS/idh_dcolorbalance";
         public override string SourceFile => "HTMLFILE/RPCS/idh_dcolorbalance.htm";

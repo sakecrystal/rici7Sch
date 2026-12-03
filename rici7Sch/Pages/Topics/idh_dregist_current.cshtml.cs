@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>現在の設定をワンクリックプリセットに登録ダイアログボックス (Register Current Settings as One Click Preset Dialog Box)</summary>
-    public class idh_dregist_currentModel : TopicPageModel
+    public class IDH_DREGIST_CURRENTModel : TopicPageModel
     {
         public override string TopicId => "idh_dregist_current";
         public override string SourceFile => "HTMLFILE/idh_dregist_current.htm";

@@ -27,3 +27,56 @@ dotnet_analyzer_diagnostic.category-SingleFile.severity = warning
 dotnet_analyzer_diagnostic.category-Documentation.severity = warning
 # Naming は上げない: 生成されるトピックのクラス名 (IDH_DDUPLEXModel) やテスト名の "_" で
 # CA1707 が大量に出るため (クラス名は元の RoboHelp のファイル名に合わせている)。
+
+# ---------------------------------------------------------------- コードスタイル (IDE)
+# Visual Studio が既定で「提案」としてエラー一覧の「メッセージ」に出すスタイルのルールを「警告」に上げて、
+# VS Code の「問題」とビルド (Directory.Build.props の EnforceCodeStyleInBuild) にも出す。
+# category-Style でまとめて上げると、既定で非表示のルール (IDE0008 var の使い方など) まで有効になるため、
+# 既定が「提案」のルールだけを 1 つずつ指定している (違反するコードを書き、既定の設定のまま
+# dotnet format --severity info で「提案」として報告されることを確かめたもの。IDE0038・IDE0051・
+# IDE0052・IDE0063 はドキュメントの既定値による)。
+dotnet_diagnostic.IDE0017.severity = warning   # オブジェクト初期化子を使う
+dotnet_diagnostic.IDE0018.severity = warning   # out 変数をその場で宣言する
+dotnet_diagnostic.IDE0019.severity = warning   # as の代わりにパターン マッチング
+dotnet_diagnostic.IDE0020.severity = warning   # is + キャストの代わりにパターン マッチング
+dotnet_diagnostic.IDE0028.severity = warning   # コレクション初期化子を使う
+dotnet_diagnostic.IDE0029.severity = warning   # null 合体演算子 (??) を使う
+dotnet_diagnostic.IDE0030.severity = warning   # null 許容型の null 合体
+dotnet_diagnostic.IDE0031.severity = warning   # null 条件演算子 (?.) を使う
+dotnet_diagnostic.IDE0034.severity = warning   # default リテラルを使う
+dotnet_diagnostic.IDE0038.severity = warning   # is + キャストの代わりにパターン マッチング
+dotnet_diagnostic.IDE0039.severity = warning   # ラムダの代わりにローカル関数
+dotnet_diagnostic.IDE0041.severity = warning   # is null を使う
+dotnet_diagnostic.IDE0044.severity = warning   # readonly を付けられるフィールド
+dotnet_diagnostic.IDE0051.severity = warning   # 使っていない private メンバー
+dotnet_diagnostic.IDE0052.severity = warning   # 読み取っていない private メンバー
+dotnet_diagnostic.IDE0054.severity = warning   # 複合代入を使う
+dotnet_diagnostic.IDE0056.severity = warning   # インデックス演算子 (^1) を使う
+dotnet_diagnostic.IDE0057.severity = warning   # 範囲演算子 (..) を使う
+dotnet_diagnostic.IDE0059.severity = warning   # 使われない値の代入
+dotnet_diagnostic.IDE0060.severity = warning   # 使っていないパラメーター
+dotnet_diagnostic.IDE0062.severity = warning   # ローカル関数を static にできる
+dotnet_diagnostic.IDE0063.severity = warning   # 簡単な using 文を使う
+dotnet_diagnostic.IDE0066.severity = warning   # switch 式を使う
+dotnet_diagnostic.IDE0071.severity = warning   # 補間を簡略化する
+dotnet_diagnostic.IDE0074.severity = warning   # 複合代入 (??=) を使う
+dotnet_diagnostic.IDE0075.severity = warning   # 条件式を簡略化する
+dotnet_diagnostic.IDE0083.severity = warning   # not パターンを使う
+dotnet_diagnostic.IDE0090.severity = warning   # new() を使う
+dotnet_diagnostic.IDE0150.severity = warning   # 型チェックより null チェックを使う
+dotnet_diagnostic.IDE0170.severity = warning   # 拡張プロパティ パターンを使う
+dotnet_diagnostic.IDE0180.severity = warning   # タプルで入れ替える
+dotnet_diagnostic.IDE0230.severity = warning   # UTF-8 文字列リテラルを使う
+dotnet_diagnostic.IDE0250.severity = warning   # 構造体を readonly にできる
+dotnet_diagnostic.IDE0251.severity = warning   # メンバーを readonly にできる
+dotnet_diagnostic.IDE0270.severity = warning   # null チェックを簡略化する (??)
+dotnet_diagnostic.IDE0290.severity = warning   # プライマリ コンストラクターを使う
+dotnet_diagnostic.IDE0300.severity = warning   # コレクション式を使う (配列)
+dotnet_diagnostic.IDE0301.severity = warning   # コレクション式を使う (空)
+dotnet_diagnostic.IDE0302.severity = warning   # コレクション式を使う (stackalloc)
+dotnet_diagnostic.IDE0303.severity = warning   # コレクション式を使う (Create)
+dotnet_diagnostic.IDE0304.severity = warning   # コレクション式を使う (ビルダー)
+dotnet_diagnostic.IDE0305.severity = warning   # コレクション式を使う (ToList など)
+dotnet_diagnostic.IDE0330.severity = warning   # System.Threading.Lock を使う
+dotnet_diagnostic.IDE1005.severity = warning   # デリゲートの呼び出しを ?.Invoke に
+dotnet_diagnostic.IDE1006.severity = warning   # 名前付けの規則 (型名は大文字で始める など)

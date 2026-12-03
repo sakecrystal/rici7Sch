@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>文書のサイズを縮小・拡大する (Reducing and Enlarging a Document Size)</summary>
-    public class idh_how_zoomModel : TopicPageModel
+    public class IDH_HOW_ZOOMModel : TopicPageModel
     {
         public override string TopicId => "idh_how_zoom";
         public override string SourceFile => "HTMLFILE/idh_how_zoom.htm";

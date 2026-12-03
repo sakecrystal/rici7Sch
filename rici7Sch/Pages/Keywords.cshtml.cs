@@ -22,7 +22,7 @@ namespace rici7Sch.Pages
             var list = entries.ToList();
             Total = list.Count;
             // 元の索引 (英語) の頭文字でまとめる
-            Groups = list.GroupBy(e => GroupKey(string.IsNullOrEmpty(e.KeywordEn) ? e.Keyword : e.KeywordEn)).ToList();
+            Groups = [.. list.GroupBy(e => GroupKey(string.IsNullOrEmpty(e.KeywordEn) ? e.Keyword : e.KeywordEn))];
         }
 
         public static string GroupKey(string keyword)

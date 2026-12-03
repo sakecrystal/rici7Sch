@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics.RPCS
 {
     /// <summary>パンフレット用に 1 枚の用紙に 8 ページを印刷する (Printing Eight Pages on a Sheet for Making Pamphlets)</summary>
-    public class idh_how_pamphletModel : TopicPageModel
+    public class IDH_HOW_PAMPHLETModel : TopicPageModel
     {
         public override string TopicId => "RPCS/idh_how_pamphlet";
         public override string SourceFile => "HTMLFILE/RPCS/idh_how_pamphlet.htm";

@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>出力設定 (Output Settings)</summary>
-    public class idh_ddeliverModel : TopicPageModel
+    public class IDH_DDELIVERModel : TopicPageModel
     {
         public override string TopicId => "idh_ddeliver";
         public override string SourceFile => "HTMLFILE/idh_ddeliver.htm";

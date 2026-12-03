@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>ユーザー認証ダイアログボックス (User Authentication Dialog Box)</summary>
-    public class idh_dadvanced_authModel : TopicPageModel
+    public class IDH_DADVANCED_AUTHModel : TopicPageModel
     {
         public override string TopicId => "idh_dadvanced_auth";
         public override string SourceFile => "HTMLFILE/idh_dadvanced_auth.htm";

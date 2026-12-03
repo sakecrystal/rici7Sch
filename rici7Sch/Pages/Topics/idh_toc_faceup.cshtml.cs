@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>文書を表向きで印刷する (Printing a Document Face Up)</summary>
-    public class idh_toc_faceupModel : TopicPageModel
+    public class IDH_TOC_FACEUPModel : TopicPageModel
     {
         public override string TopicId => "idh_toc_faceup";
         public override string SourceFile => "HTMLFILE/idh_toc_faceup.htm";

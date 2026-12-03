@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>セキュリティー設定ダイアログボックス (Security Settings Dialog Box)</summary>
-    public class idh_dadvanced_securityModel : TopicPageModel
+    public class IDH_DADVANCED_SECURITYModel : TopicPageModel
     {
         public override string TopicId => "idh_dadvanced_security";
         public override string SourceFile => "HTMLFILE/idh_dadvanced_security.htm";

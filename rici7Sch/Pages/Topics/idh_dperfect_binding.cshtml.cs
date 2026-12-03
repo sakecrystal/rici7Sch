@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>無線とじの詳細ダイアログボックス (Perfect Binding Details Dialog Box)</summary>
-    public class idh_dperfect_bindingModel : TopicPageModel
+    public class IDH_DPERFECT_BINDINGModel : TopicPageModel
     {
         public override string TopicId => "idh_dperfect_binding";
         public override string SourceFile => "HTMLFILE/idh_dperfect_binding.htm";

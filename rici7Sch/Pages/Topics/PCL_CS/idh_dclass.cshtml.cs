@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics.PCL_CS
 {
     /// <summary>分類コードダイアログボックス (Classification Code Dialog Box)</summary>
-    public class idh_dclassModel : TopicPageModel
+    public class IDH_DCLASSModel : TopicPageModel
     {
         public override string TopicId => "PCL_CS/idh_dclass";
         public override string SourceFile => "HTMLFILE/PCL_CS/idh_dclass.htm";

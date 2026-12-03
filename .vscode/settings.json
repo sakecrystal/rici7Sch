@@ -11,5 +11,8 @@
     // コード分析の診断を、開いているファイルだけでなくソリューション全体について「問題」パネルに出す
     // (重大度は .editorconfig で「警告」に上げている。Visual Studio のエラー一覧と同じものが出る)
     "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution",
-    "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "fullSolution"
+    "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "fullSolution",
+    // ソース生成 ([GeneratedRegex] など) を変更のたびにやり直す。既定の Balanced は保存・ビルド時だけなので、
+    // エディター以外でファイルが変わると「部分メソッドに実装部分が必要です (CS8795)」が残ることがある
+    "dotnet.server.sourceGeneratorExecution": "Automatic"
 }

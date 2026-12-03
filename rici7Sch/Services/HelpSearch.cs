@@ -7,7 +7,8 @@ namespace rici7Sch.Services
     /// 日本語訳と英語の原文 (TopicInfo.Text / Title / TitleEn) のどちらでもヒットする。
     /// 比べる前に SearchText で正規化するので、全角/半角・ひらがな/カタカナ・大文字/小文字の違いは区別しない。
     /// </summary>
-    public sealed partial class HelpSearch
+    /// <param name="topics">検索対象のトピック。作成時に 1 回だけ正規化しておく (HelpCatalog が起動時に作る)。</param>
+    public sealed partial class HelpSearch(IEnumerable<TopicInfo> topics)
     {
         /// <summary>タイトルに 1 回含まれるごとの得点。</summary>
         private const int TitleWeight = 10;
@@ -18,14 +19,9 @@ namespace rici7Sch.Services
 
         private sealed record Entry(TopicInfo Topic, string Title, string TitleEn, NormalizedText Text);
 
-        private readonly List<Entry> _entries;
-
-        /// <summary>トピックの正規化を先に済ませておく (起動時に 1 回)。</summary>
-        public HelpSearch(IEnumerable<TopicInfo> topics)
-        {
-            _entries = topics.Select(t => new Entry(t, SearchText.Fold(t.Title), SearchText.Fold(t.TitleEn), SearchText.Normalize(t.Text)))
-                             .ToList();
-        }
+        /// <summary>正規化済みのタイトル・本文 (検索のたびに正規化しない)。</summary>
+        private readonly List<Entry> _entries =
+            [.. topics.Select(t => new Entry(t, SearchText.Fold(t.Title), SearchText.Fold(t.TitleEn), SearchText.Normalize(t.Text)))];
 
         /// <summary>索引を作らずに 1 回だけ検索する。</summary>
         public static IReadOnlyList<SearchHit> Search(IEnumerable<TopicInfo> topics, string? query, int max = 100) =>
@@ -44,7 +40,7 @@ namespace rici7Sch.Services
                 if (score is null) continue;
                 hits.Add(new SearchHit(e.Topic, score.Value, Snippet(e.Topic.Text, e.Text, terms)));
             }
-            return hits.OrderByDescending(h => h.Score).ThenBy(h => h.Topic.Title).Take(max).ToList();
+            return [.. hits.OrderByDescending(h => h.Score).ThenBy(h => h.Topic.Title).Take(max)];
         }
 
         /// <summary>すべての語を含めば得点、1 つでも含まなければ null。</summary>
@@ -76,7 +72,7 @@ namespace rici7Sch.Services
 
         /// <summary>検索語を正規化し、正規化後に同じになったものをまとめる。</summary>
         private static List<string> FoldTerms(IEnumerable<string> terms) =>
-            terms.Select(SearchText.Fold).Where(t => t.Length > 0).Distinct(StringComparer.Ordinal).ToList();
+            [.. terms.Select(SearchText.Fold).Where(t => t.Length > 0).Distinct(StringComparer.Ordinal)];
 
         /// <summary>表記ゆれを区別せずに、重ならない出現回数を数える。</summary>
         public static int Count(string text, string term)

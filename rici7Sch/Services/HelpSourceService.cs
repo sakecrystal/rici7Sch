@@ -148,13 +148,13 @@ namespace rici7Sch.Services
                     if (!l.Contains(topic)) l.Add(topic);
                 }
             }
-            return Directory.EnumerateFiles(dir, "*.gif").OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
+            return [.. Directory.EnumerateFiles(dir, "*.gif").OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
                 .Select(f =>
                 {
                     var name = Path.GetFileName(f);
                     return new HelpImage(name, "/images/help/" + name, new FileInfo(f).Length,
                         usage.GetValueOrDefault(name) ?? []);
-                }).ToList();
+                })];
         }
 
         private static long DirSize(string dir) =>

@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>印刷物にパンチ穴をあける (Punching Prints)</summary>
-    public class idh_how_punchModel : TopicPageModel
+    public class IDH_HOW_PUNCHModel : TopicPageModel
     {
         public override string TopicId => "idh_how_punch";
         public override string SourceFile => "HTMLFILE/idh_how_punch.htm";

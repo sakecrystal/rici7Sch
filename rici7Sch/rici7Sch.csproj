@@ -5,6 +5,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>rici7Sch</RootNamespace>
+    <!-- VS Code (C# Dev Kit) では MapGet 用のソース生成 (RequestDelegateGenerator) がインターセプターを出力するため、
+         その名前空間を許可しておく。許可がないと GeneratedRouteBuilderExtensions.g.cs に CS9137 が出る -->
+    <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.AspNetCore.Http.Generated</InterceptorsNamespaces>
   </PropertyGroup>
 
   <ItemGroup>

@@ -32,12 +32,11 @@ namespace rici7Sch.Pages
             TopicCount = catalog.Topics.Count();
             KeywordCount = catalog.Keywords.Count;
             // 日本語のタイトルは読みで並べられないため、元の英語のタイトルの頭文字でまとめる
-            string Key(TopicInfo t) => string.IsNullOrEmpty(t.TitleEn) ? t.Title : t.TitleEn;
-            AllTopics = catalog.Topics
+            static string Key(TopicInfo t) => string.IsNullOrEmpty(t.TitleEn) ? t.Title : t.TitleEn;
+            AllTopics = [.. catalog.Topics
                 .OrderBy(Key, StringComparer.OrdinalIgnoreCase)
-                .GroupBy(t => char.IsLetter(Key(t).FirstOrDefault()) ? char.ToUpperInvariant(Key(t)[0]) : '#')
-                .ToList();
-            OtherTopics = catalog.TopicsNotInToc.ToList();
+                .GroupBy(t => char.IsLetter(Key(t).FirstOrDefault()) ? char.ToUpperInvariant(Key(t)[0]) : '#')];
+            OtherTopics = [.. catalog.TopicsNotInToc];
         }
 
         /// <summary>本 (フォルダ) の中で最初に開けるトピックの URL。</summary>

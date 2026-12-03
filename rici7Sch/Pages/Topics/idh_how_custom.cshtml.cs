@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>不定形サイズの用紙に印刷する (Printing on Custom Size Paper)</summary>
-    public class idh_how_customModel : TopicPageModel
+    public class IDH_HOW_CUSTOMModel : TopicPageModel
     {
         public override string TopicId => "idh_how_custom";
         public override string SourceFile => "HTMLFILE/idh_how_custom.htm";

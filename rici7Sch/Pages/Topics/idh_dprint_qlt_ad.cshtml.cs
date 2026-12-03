@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>印刷品質：詳細 (Print Quality:Advanced)</summary>
-    public class idh_dprint_qlt_adModel : TopicPageModel
+    public class IDH_DPRINT_QLT_ADModel : TopicPageModel
     {
         public override string TopicId => "idh_dprint_qlt_ad";
         public override string SourceFile => "HTMLFILE/idh_dprint_qlt_ad.htm";

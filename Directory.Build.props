@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- .editorconfig で「警告」にしたコードスタイル (IDE) のルールを、ビルドでも検査する。
+         これがないと IDE の警告はエディター (VS Code の「問題」) にしか出ず、CI で気づけない -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+</Project>

@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>表紙/合紙/指定ページ (Cover/Slip/Designate)</summary>
-    public class idh_dcoverModel : TopicPageModel
+    public class IDH_DCOVERModel : TopicPageModel
     {
         public override string TopicId => "idh_dcover";
         public override string SourceFile => "HTMLFILE/idh_dcover.htm";

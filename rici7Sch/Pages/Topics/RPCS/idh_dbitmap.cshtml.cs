@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics.RPCS
 {
     /// <summary>ビットマップの編集ダイアログボックス (Edit Bitmap Dialog Box)</summary>
-    public class idh_dbitmapModel : TopicPageModel
+    public class IDH_DBITMAPModel : TopicPageModel
     {
         public override string TopicId => "RPCS/idh_dbitmap";
         public override string SourceFile => "HTMLFILE/RPCS/idh_dbitmap.htm";

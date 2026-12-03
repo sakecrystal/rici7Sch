@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics
 {
     /// <summary>紙折りユニットを使って印刷する (Printing with the Folding Unit)</summary>
-    public class idh_how_foldtypeModel : TopicPageModel
+    public class IDH_HOW_FOLDTYPEModel : TopicPageModel
     {
         public override string TopicId => "idh_how_foldtype";
         public override string SourceFile => "HTMLFILE/idh_how_foldtype.htm";

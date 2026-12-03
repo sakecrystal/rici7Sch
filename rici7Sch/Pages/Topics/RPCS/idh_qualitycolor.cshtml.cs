@@ -2,7 +2,7 @@
 namespace rici7Sch.Pages.Topics.RPCS
 {
     /// <summary>画質/色の調整タブ (Adjust Image Quality/Color Tab)</summary>
-    public class idh_qualitycolorModel : TopicPageModel
+    public class IDH_QUALITYCOLORModel : TopicPageModel
     {
         public override string TopicId => "RPCS/idh_qualitycolor";
         public override string SourceFile => "HTMLFILE/RPCS/idh_qualitycolor.htm";
