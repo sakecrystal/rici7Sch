@@ -1,7 +1,11 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
+    <File Path="CLAUDE.md" />
     <File Path="README.md" />
   </Folder>
   <Project Path="rici7Sch/rici7Sch.csproj" />
+  <Folder Name="/tests/">
+    <Project Path="tests/rici7Sch.Tests/rici7Sch.Tests.csproj" />
+  </Folder>
 </Solution>

@@ -19,6 +19,23 @@
             "isBackground": true
         },
         {
+            "label": "test",
+            "detail": "tests/rici7Sch.Tests のテストを実行",
+            "command": "dotnet",
+            "type": "process",
+            "args": ["test", "${workspaceFolder}/rici7Sch.slnx"],
+            "problemMatcher": "$msCompile",
+            "group": { "kind": "test", "isDefault": true }
+        },
+        {
+            "label": "test-tools",
+            "detail": "変換ツール (tools/convert_help.py) のテストを実行",
+            "command": "python3",
+            "type": "process",
+            "args": ["-m", "unittest", "discover", "-s", "${workspaceFolder}/rici7Sch/tools/tests", "-v"],
+            "problemMatcher": []
+        },
+        {
             "label": "convert-help",
             "detail": "HelpSource/ の RoboHelp 資産から Pages/Topics と Data/*.json を再生成",
             "command": "python3",

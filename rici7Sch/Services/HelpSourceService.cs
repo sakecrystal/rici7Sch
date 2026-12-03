@@ -1,21 +1,8 @@
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Xml.Linq;
 
 namespace rici7Sch.Services
 {
-    /// <summary>HelpSource 内のファイル情報。</summary>
-    public sealed record HelpSourceFile(string Name, string RelativePath, long Size, string Kind, string Role, string UsedBy);
-
-    /// <summary>画像と、それを使っているトピック。</summary>
-    public sealed record HelpImage(string Name, string Url, long Size, IReadOnlyList<TopicInfo> UsedBy);
-
-    /// <summary>用語集 (.glo) の用語。</summary>
-    public sealed record GlossaryTerm(string Term, string Definition);
-
-    /// <summary>ブラウズシーケンス (.brs)。</summary>
-    public sealed record BrowseSequence(string Name, IReadOnlyList<string> Topics);
-
     /// <summary>
     /// 移植元の RoboHelp 資産 (HelpSource/) を実行時に読み込むサービス。
     /// RoboHHRE.lng (UI 文言)・.brs・.glo・eHelp.xml・画像・元の HTML トピックを扱う。
@@ -29,6 +16,7 @@ namespace rici7Sch.Services
         private readonly HelpCatalog _catalog;
         private readonly Dictionary<string, string> _htmlFiles;           // ID → 物理パス
         private readonly Encoding _sourceEncoding;
+        private readonly Lazy<IReadOnlyList<HelpImage>> _images;
 
         public string Root { get; }
         public string HtmlRoot { get; }
@@ -48,6 +36,7 @@ namespace rici7Sch.Services
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
             _sourceEncoding = Encoding.GetEncoding(1252);
             _catalog = catalog;
+            _images = new(LoadImages);
             Root = Path.Combine(env.ContentRootPath, "HelpSource");
             HtmlRoot = Path.Combine(Root, "HTMLFILE");
 
@@ -59,12 +48,12 @@ namespace rici7Sch.Services
                 : new(StringComparer.OrdinalIgnoreCase);
 
             var lngFiles = Directory.Exists(Root) ? Directory.GetFiles(Root, "*.lng") : [];
-            OriginalStrings = LoadLng(lngFiles.FirstOrDefault(f => !f.EndsWith(".ja.lng", StringComparison.OrdinalIgnoreCase)));
-            JapaneseStrings = LoadLng(lngFiles.FirstOrDefault(f => f.EndsWith(".ja.lng", StringComparison.OrdinalIgnoreCase)));
-            Strings = Merge(OriginalStrings, JapaneseStrings);
-            Glossary = LoadGlossary(FindFile("*.glo"));
-            BrowseSequences = LoadBrowseSequences(FindFile("*.brs"));
-            FirstPage = LoadFirstPage(Path.Combine(Root, "eHelp.xml"));
+            OriginalStrings = HelpSourceParsers.LoadLng(lngFiles.FirstOrDefault(f => !f.EndsWith(".ja.lng", StringComparison.OrdinalIgnoreCase)));
+            JapaneseStrings = HelpSourceParsers.LoadLng(lngFiles.FirstOrDefault(f => f.EndsWith(".ja.lng", StringComparison.OrdinalIgnoreCase)));
+            Strings = HelpSourceParsers.Merge(OriginalStrings, JapaneseStrings);
+            Glossary = HelpSourceParsers.LoadGlossary(FindFile("*.glo"));
+            BrowseSequences = HelpSourceParsers.LoadBrowseSequences(FindFile("*.brs"));
+            FirstPage = HelpSourceParsers.LoadFirstPage(Path.Combine(Root, "eHelp.xml"));
         }
 
         private string? FindFile(string pattern) =>
@@ -75,22 +64,6 @@ namespace rici7Sch.Services
             Strings.TryGetValue(section, out var s) && s.TryGetValue(key, out var v) && v.Length > 0
                 ? Regex.Replace(v, @"\(&.\)|&", "")
                 : fallback;
-
-        private static Dictionary<string, IReadOnlyDictionary<string, string>> Merge(
-            IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> baseStrings,
-            IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> overlay)
-        {
-            var result = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
-            foreach (var section in baseStrings.Keys.Union(overlay.Keys, StringComparer.OrdinalIgnoreCase))
-            {
-                var merged = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-                if (baseStrings.TryGetValue(section, out var b)) foreach (var (k, v) in b) merged[k] = v;
-                if (overlay.TryGetValue(section, out var o)) foreach (var (k, v) in o) merged[k] = v;
-                result[section] = merged;
-            }
-            return result;
-        }
-
 
         // ------------------------------------------------------------------ 元 HTML トピック
 
@@ -159,18 +132,21 @@ namespace rici7Sch.Services
             return list;
         }
 
-        public IReadOnlyList<HelpImage> Images()
+        /// <summary>画像と使用トピックの一覧。全 HTML を読むため、初回に作った結果を使い回す (元資産は実行中に変わらない)。</summary>
+        public IReadOnlyList<HelpImage> Images() => _images.Value;
+
+        private IReadOnlyList<HelpImage> LoadImages()
         {
             var dir = Path.Combine(Root, "image");
             if (!Directory.Exists(dir)) return [];
             var usage = new Dictionary<string, List<TopicInfo>>(StringComparer.OrdinalIgnoreCase);
             foreach (var (id, path) in _htmlFiles)
             {
+                var topic = _catalog.Find(id);
+                if (topic is null) continue;
                 var text = File.ReadAllText(path, _sourceEncoding);
                 foreach (Match m in Regex.Matches(text, "image/([A-Za-z0-9_.-]+\\.gif)", RegexOptions.IgnoreCase))
                 {
-                    var topic = _catalog.Find(id);
-                    if (topic is null) continue;
                     var l = usage.TryGetValue(m.Groups[1].Value, out var x) ? x : usage[m.Groups[1].Value] = [];
                     if (!l.Contains(topic)) l.Add(topic);
                 }
@@ -186,85 +162,5 @@ namespace rici7Sch.Services
 
         private static long DirSize(string dir) =>
             Directory.Exists(dir) ? Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
-
-        // ------------------------------------------------------------------ パーサー
-
-        private static Dictionary<string, IReadOnlyDictionary<string, string>> LoadLng(string? path)
-        {
-            var result = new Dictionary<string, IReadOnlyDictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
-            if (path is null) return result;
-            Dictionary<string, string>? current = null;
-            foreach (var raw in File.ReadLines(path))
-            {
-                var line = raw.Trim();
-                if (line.Length == 0 || line.StartsWith(';')) continue;
-                if (line.StartsWith('[') && line.EndsWith(']'))
-                {
-                    current = new(StringComparer.OrdinalIgnoreCase);
-                    result[line[1..^1]] = current;
-                    continue;
-                }
-                var eq = line.IndexOf('=');
-                if (eq <= 0 || current is null) continue;
-                current[line[..eq].Trim()] = line[(eq + 1)..].Trim();
-            }
-            return result;
-        }
-
-        /// <summary>.glo: 「用語 [TAB] 定義」の行形式、または XML (&lt;term name=..&gt;定義&lt;/term&gt;) を読む。</summary>
-        private static List<GlossaryTerm> LoadGlossary(string? path)
-        {
-            if (path is null) return [];
-            var text = File.ReadAllText(path).Trim();
-            if (text.Length == 0) return [];
-            if (text.StartsWith('<'))
-            {
-                try
-                {
-                    return XDocument.Parse(text).Descendants()
-                        .Where(e => e.Attribute("name") is not null || e.Element("term") is not null)
-                        .Select(e => new GlossaryTerm(
-                            (string?)e.Attribute("name") ?? (string?)e.Element("term") ?? "",
-                            (string?)e.Element("definition") ?? e.Value))
-                        .Where(t => t.Term.Length > 0).OrderBy(t => t.Term).ToList();
-                }
-                catch (System.Xml.XmlException) { return []; }
-            }
-            return text.Split('\n')
-                .Select(l => l.Split('\t', 2))
-                .Where(p => p.Length == 2)
-                .Select(p => new GlossaryTerm(p[0].Trim(), p[1].Trim()))
-                .OrderBy(t => t.Term).ToList();
-        }
-
-        /// <summary>.brs: XML 形式 (&lt;browsesequence name=..&gt;&lt;item url=..&gt;) を読む。空の場合は 0 件。</summary>
-        private static List<BrowseSequence> LoadBrowseSequences(string? path)
-        {
-            if (path is null) return [];
-            var text = File.ReadAllText(path).Trim();
-            if (text.Length == 0 || !text.StartsWith('<')) return [];
-            try
-            {
-                return XDocument.Parse(text).Descendants()
-                    .Where(e => e.Name.LocalName.Equals("browsesequence", StringComparison.OrdinalIgnoreCase))
-                    .Select(e => new BrowseSequence(
-                        (string?)e.Attribute("name") ?? "Sequence",
-                        e.Descendants().Select(i => (string?)i.Attribute("url") ?? (string?)i.Attribute("src"))
-                            .Where(u => u is not null)
-                            .Select(u => Path.ChangeExtension(u!.Replace('\\', '/'), null)
-                                .Replace("HTMLFILE/", "", StringComparison.OrdinalIgnoreCase))
-                            .ToList()))
-                    .ToList();
-            }
-            catch (System.Xml.XmlException) { return []; }
-        }
-
-        /// <summary>eHelp.xml の FIRST-PAGE (NOT-SET のときは null)。</summary>
-        private static string? LoadFirstPage(string path)
-        {
-            if (!File.Exists(path)) return null;
-            var m = Regex.Match(File.ReadAllText(path), "FIRST-PAGE=\"([^\"]*)\"");
-            return m.Success && m.Groups[1].Value != "NOT-SET" ? m.Groups[1].Value : null;
-        }
     }
 }

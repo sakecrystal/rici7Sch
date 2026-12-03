@@ -21,14 +21,26 @@ namespace rici7Sch
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error");
+                // 本番は HTTPS で配信する前提 (HTTPS のポートがない環境ではリダイレクトしない)
+                app.UseHsts();
+                app.UseHttpsRedirection();
             }
+
+            // すべての応答に付けるセキュリティヘッダー
+            app.Use(async (context, next) =>
+            {
+                var headers = context.Response.Headers;
+                headers.XContentTypeOptions = "nosniff";
+                headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+                // Classic ビューアーは同じサイトのページだけをフレームに表示する
+                headers.XFrameOptions = "SAMEORIGIN";
+                await next();
+            });
 
             // 404 などのステータスコードも Error ページで表示する
             app.UseStatusCodePagesWithReExecute("/Error", "?code={0}");
 
             app.UseRouting();
-
-            app.UseAuthorization();
 
             app.MapStaticAssets();
             app.MapRazorPages()

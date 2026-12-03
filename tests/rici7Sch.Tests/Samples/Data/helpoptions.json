@@ -1,0 +1,8 @@
+{
+ "webSearch": {
+  "enabled": true,
+  "embedded": false,
+  "mainWindowOnly": true,
+  "buttonLabel": "Web 検索"
+ }
+}

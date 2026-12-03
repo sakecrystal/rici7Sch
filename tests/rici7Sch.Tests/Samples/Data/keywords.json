@@ -1,0 +1,18 @@
+[
+ {
+  "keyword": "両面",
+  "keywordEn": "2 sided",
+  "topics": [
+   { "title": "両面印刷", "titleEn": "Duplex Printing", "topic": "DUPLEX" },
+   { "title": "とじしろ", "titleEn": "Margins", "topic": "MARGINS", "anchor": "binding" }
+  ]
+ },
+ {
+  "keyword": "とじしろ",
+  "keywordEn": "binding margin",
+  "topics": [
+   { "title": "とじしろ", "titleEn": "Margins", "topic": "MARGINS" },
+   { "title": "とじしろ", "titleEn": "Margins", "topic": "margins" }
+  ]
+ }
+]

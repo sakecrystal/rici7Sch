@@ -506,9 +506,6 @@ def write_page(tid, title_ja, title_en, inner, info):
         encoding="utf-8",
     )
     lines = [
-        "// このファイルは tools/convert_help.py により生成されています。",
-        f"namespace {ns};",
-        "",
         f"/// <summary>{title_ja} ({title_en})</summary>",
         f"public class {cls} : TopicPageModel",
         "{",
@@ -533,7 +530,10 @@ def write_page(tid, title_ja, title_en, inner, info):
             lines.append(f"    /// <summary>{doc}</summary>")
             lines.append(f"    public override IReadOnlyList<string> {prop} {{ get; }} = [{', '.join(cs(t) for t in info[key])}];")
     lines.append("}")
-    (PAGES / f"{tid}.cshtml.cs").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # namespace はブロック形式 (namespace X { ... }) で出力する
+    body = [("    " + l) if l else "" for l in lines]
+    out = ["// このファイルは tools/convert_help.py により生成されています。", f"namespace {ns}", "{", *body, "}"]
+    (PAGES / f"{tid}.cshtml.cs").write_text("\n".join(out) + "\n", encoding="utf-8")
 
 
 def main():

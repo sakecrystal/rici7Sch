@@ -1,0 +1,40 @@
+# プッシュとプルリクエストごとにテストを実行する
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 変換ツールの依存をインストール
+        run: pip install beautifulsoup4==4.15.0
+
+      - name: 変換ツールのテスト
+        run: python3 -m unittest discover -s rici7Sch/tools/tests -v
+
+      - name: 生成ファイルが最新か確認 (変換ツールを再実行して差分がないこと)
+        run: |
+          python3 rici7Sch/tools/convert_help.py
+          git status --short
+          git diff --exit-code -- rici7Sch/Pages/Topics rici7Sch/Data rici7Sch/wwwroot/images/help rici7Sch/wwwroot/css/t3.gif rici7Sch/tools/untranslated.json
+          test -z "$(git status --porcelain -- rici7Sch/Pages/Topics rici7Sch/Data)"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: ビルド
+        run: dotnet build rici7Sch.slnx
+      - name: テスト
+        run: dotnet test rici7Sch.slnx --no-build

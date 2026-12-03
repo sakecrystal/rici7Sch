@@ -1,0 +1,39 @@
+[
+ {
+  "title": "はじめに",
+  "titleEn": "Getting Started",
+  "children": [],
+  "topic": "INTRO"
+ },
+ {
+  "title": "印刷の設定",
+  "titleEn": "Print Settings",
+  "children": [
+   {
+    "title": "両面印刷",
+    "titleEn": "Duplex Printing",
+    "children": [],
+    "topic": "DUPLEX"
+   },
+   {
+    "title": "詳細",
+    "titleEn": "Details",
+    "children": [
+     {
+      "title": "とじしろ",
+      "titleEn": "Margins",
+      "children": [],
+      "topic": "MARGINS",
+      "anchor": "binding"
+     }
+    ]
+   },
+   {
+    "title": "両面印刷 (再掲)",
+    "titleEn": "Duplex Printing (again)",
+    "children": [],
+    "topic": "duplex"
+   }
+  ]
+ }
+]

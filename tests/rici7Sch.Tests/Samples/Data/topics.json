@@ -1,0 +1,34 @@
+[
+ {
+  "id": "INTRO",
+  "title": "はじめに",
+  "titleEn": "Getting Started",
+  "stylesheet": "mshtmlExpNonbrand",
+  "links": ["DUPLEX", "MARGINS", "DUPLEX"],
+  "text": "このヘルプの使い方を説明します。 両面印刷 や とじしろ の設定もここから開けます。 How to use this help."
+ },
+ {
+  "id": "DUPLEX",
+  "title": "両面印刷",
+  "titleEn": "Duplex Printing",
+  "stylesheet": "mshtmlExpNonbrand",
+  "links": ["MARGINS", "POPUP_NOTE"],
+  "text": "用紙の両面に印刷します。 長辺とじ と 短辺とじ を選べます。 Print on both sides of the paper."
+ },
+ {
+  "id": "MARGINS",
+  "title": "とじしろ",
+  "titleEn": "Margins",
+  "stylesheet": "mshtmlExpNonbrand",
+  "links": ["DUPLEX"],
+  "text": "とじしろの幅を設定します。 両面印刷 と組み合わせて使います。 トナー の量は変わりません。 Binding margin width."
+ },
+ {
+  "id": "POPUP_NOTE",
+  "title": "注意",
+  "titleEn": "Note",
+  "stylesheet": "mshtmlExp2nd",
+  "links": [],
+  "text": "ポップアップで表示される注意書きです。 Popup note."
+ }
+]
