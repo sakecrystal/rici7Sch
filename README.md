@@ -274,3 +274,4 @@ scripts/claude-sessions.sh stop-app      # 残っている rici7Sch アプリを
 - 2026-12-03: GitHub Actions の各アクションを最新版（Node.js 24 対応）に更新し、ビルドを `-warnaserror` に変更。`.editorconfig` でコード分析の診断を「警告」に上げ、VS Code の「問題」パネルにソリューション全体の診断が出るように設定。出てきた警告（GeneratedRegex への置き換えなど 17 件）を修正。
 - 2026-12-03: VS Code の「問題」に出ていた CS8795（`GeneratedRegex` の実装が見つからない）と CS9137（インターセプターが無効）を解消。ソース生成を変更のたびに実行する設定と、`rici7Sch.csproj` の `InterceptorsNamespaces` を追加。
 - 2026-12-03: `HelpSearch` をプライマリ コンストラクターに変更。Visual Studio が「提案」として出すコードスタイルのルール（IDE0290・IDE0305 など 45 件）を `.editorconfig` で「警告」に上げ、`Directory.Build.props`（`EnforceCodeStyleInBuild`）でビルドでも検査するように変更。出てきた警告を修正（コレクション式・static ローカル関数）し、生成されるトピックのクラス名を大文字で始まる名前に変更（`idh_dcoverModel` → `IDH_DCOVERModel`）。
+- 2026-12-03: ローカル用の VS Code 拡張機能のフォルダー `vscode-local-extensions/` を `.gitignore` に追加（リポジトリには含めない）。

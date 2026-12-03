@@ -3,3 +3,6 @@ obj/
 *.user
 .vs/
 __pycache__/
+
+# ローカル用の VS Code 拡張機能 (各自の環境にインストールするもの。リポジトリには含めない)
+vscode-local-extensions/
