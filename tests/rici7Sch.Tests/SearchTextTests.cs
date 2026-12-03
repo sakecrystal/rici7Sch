@@ -52,14 +52,14 @@ namespace rici7Sch.Tests
             var hit = Assert.Single(_catalog.Search(query));
             Assert.Equal("MARGINS", hit.Topic.Id);
             // 強調は元の本文の文字 (カタカナ) のまま
-            Assert.Contains(hit.Snippet, s => s.Match && s.Text.StartsWith("トナ"));
+            Assert.Contains(hit.Snippet, s => s.Match && s.Text.StartsWith("トナ", StringComparison.Ordinal));
         }
 
         [Fact]
         public void Full_width_latin_matches_english_text_and_title()
         {
-            Assert.Equal("MARGINS", _catalog.Search("ＢＩＮＤＩＮＧ").First().Topic.Id);
-            Assert.Equal("DUPLEX", _catalog.Search("ＤＵＰＬＥＸ").First().Topic.Id);
+            Assert.Equal("MARGINS", _catalog.Search("ＢＩＮＤＩＮＧ")[0].Topic.Id);
+            Assert.Equal("DUPLEX", _catalog.Search("ＤＵＰＬＥＸ")[0].Topic.Id);
         }
 
         [Fact]

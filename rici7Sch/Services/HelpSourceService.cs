@@ -7,11 +7,8 @@ namespace rici7Sch.Services
     /// 移植元の RoboHelp 資産 (HelpSource/) を実行時に読み込むサービス。
     /// RoboHHRE.lng (UI 文言)・.brs・.glo・eHelp.xml・画像・元の HTML トピックを扱う。
     /// </summary>
-    public sealed class HelpSourceService
+    public sealed partial class HelpSourceService
     {
-        private static readonly Regex AssetRef = new(
-            "(?<attr>href|src)=\"(?:\\.\\./)+(?<path>mshtmlExp[^\"]*\\.css|ehlpdhtm\\.js|image/[^\"]+)\"",
-            RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         private readonly HelpCatalog _catalog;
         private readonly Dictionary<string, string> _htmlFiles;           // ID → 物理パス
@@ -62,7 +59,7 @@ namespace rici7Sch.Services
         /// <summary>日本語の文言 (なければ英語) を返す。'&amp;' やアクセスキー表記 (&amp;G) は取り除く。</summary>
         public string T(string section, string key, string fallback) =>
             Strings.TryGetValue(section, out var s) && s.TryGetValue(key, out var v) && v.Length > 0
-                ? Regex.Replace(v, @"\(&.\)|&", "")
+                ? AccessKeyRegex().Replace(v, "")
                 : fallback;
 
         // ------------------------------------------------------------------ 元 HTML トピック
@@ -85,7 +82,7 @@ namespace rici7Sch.Services
         {
             if (!_htmlFiles.TryGetValue(id, out var path)) return null;
             var html = File.ReadAllText(path, _sourceEncoding);
-            html = AssetRef.Replace(html, m =>
+            html = AssetRefRegex().Replace(html, m =>
             {
                 var p = m.Groups["path"].Value;
                 var url = p.StartsWith("image/", StringComparison.OrdinalIgnoreCase)
@@ -93,7 +90,7 @@ namespace rici7Sch.Services
                     : p.EndsWith(".js", StringComparison.OrdinalIgnoreCase) ? "/js/" + p : "/css/" + p;
                 return $"{m.Groups["attr"].Value}=\"{url}\"";
             });
-            html = Regex.Replace(html, "charset=windows-1252", "charset=utf-8", RegexOptions.IgnoreCase);
+            html = CharsetRegex().Replace(html, "charset=utf-8");
             return html;
         }
 
@@ -135,7 +132,7 @@ namespace rici7Sch.Services
         /// <summary>画像と使用トピックの一覧。全 HTML を読むため、初回に作った結果を使い回す (元資産は実行中に変わらない)。</summary>
         public IReadOnlyList<HelpImage> Images() => _images.Value;
 
-        private IReadOnlyList<HelpImage> LoadImages()
+        private List<HelpImage> LoadImages()
         {
             var dir = Path.Combine(Root, "image");
             if (!Directory.Exists(dir)) return [];
@@ -145,7 +142,7 @@ namespace rici7Sch.Services
                 var topic = _catalog.Find(id);
                 if (topic is null) continue;
                 var text = File.ReadAllText(path, _sourceEncoding);
-                foreach (Match m in Regex.Matches(text, "image/([A-Za-z0-9_.-]+\\.gif)", RegexOptions.IgnoreCase))
+                foreach (Match m in ImageRefRegex().Matches(text))
                 {
                     var l = usage.TryGetValue(m.Groups[1].Value, out var x) ? x : usage[m.Groups[1].Value] = [];
                     if (!l.Contains(topic)) l.Add(topic);
@@ -162,5 +159,22 @@ namespace rici7Sch.Services
 
         private static long DirSize(string dir) =>
             Directory.Exists(dir) ? Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories).Sum(f => new FileInfo(f).Length) : 0;
+
+        // ------------------------------------------------------------------ 正規表現 (ビルド時に生成)
+
+        /// <summary>元 HTML の CSS / ehlpdhtm.js / 画像への相対参照。</summary>
+        [GeneratedRegex("(?<attr>href|src)=\"(?:\\.\\./)+(?<path>mshtmlExp[^\"]*\\.css|ehlpdhtm\\.js|image/[^\"]+)\"", RegexOptions.IgnoreCase)]
+        private static partial Regex AssetRefRegex();
+
+        /// <summary>.lng の '&amp;' とアクセスキー表記 (&amp;G)。</summary>
+        [GeneratedRegex(@"\(&.\)|&")]
+        private static partial Regex AccessKeyRegex();
+
+        [GeneratedRegex("charset=windows-1252", RegexOptions.IgnoreCase)]
+        private static partial Regex CharsetRegex();
+
+        /// <summary>元 HTML が参照している画像 (image/xxx.gif)。</summary>
+        [GeneratedRegex("image/([A-Za-z0-9_.-]+\\.gif)", RegexOptions.IgnoreCase)]
+        private static partial Regex ImageRefRegex();
     }
 }

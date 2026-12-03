@@ -13,9 +13,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: 変換ツールの依存をインストール
@@ -31,10 +31,10 @@ jobs:
           git diff --exit-code -- rici7Sch/Pages/Topics rici7Sch/Data rici7Sch/wwwroot/images/help rici7Sch/wwwroot/css/t3.gif rici7Sch/tools/untranslated.json
           test -z "$(git status --porcelain -- rici7Sch/Pages/Topics rici7Sch/Data)"
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.x"
-      - name: ビルド
-        run: dotnet build rici7Sch.slnx
+      - name: ビルド (コード分析の警告があれば失敗)
+        run: dotnet build rici7Sch.slnx -warnaserror
       - name: テスト
         run: dotnet test rici7Sch.slnx --no-build

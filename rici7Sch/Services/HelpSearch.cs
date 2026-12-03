@@ -7,7 +7,7 @@ namespace rici7Sch.Services
     /// 日本語訳と英語の原文 (TopicInfo.Text / Title / TitleEn) のどちらでもヒットする。
     /// 比べる前に SearchText で正規化するので、全角/半角・ひらがな/カタカナ・大文字/小文字の違いは区別しない。
     /// </summary>
-    public sealed class HelpSearch
+    public sealed partial class HelpSearch
     {
         /// <summary>タイトルに 1 回含まれるごとの得点。</summary>
         private const int TitleWeight = 10;
@@ -68,7 +68,7 @@ namespace rici7Sch.Services
         public static IReadOnlyList<string> Tokenize(string? query) =>
             string.IsNullOrWhiteSpace(query)
                 ? []
-                : Regex.Matches(query, "\"([^\"]+)\"|(\\S+)")
+                : TokenRegex().Matches(query)
                     .Select(m => (m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value).Trim())
                     .Where(s => s.Length > 0)
                     .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -96,7 +96,7 @@ namespace rici7Sch.Services
         public static IReadOnlyList<(string Text, bool Match)> Snippet(string text, IReadOnlyList<string> terms, int radius = 90) =>
             Snippet(text, SearchText.Normalize(text), FoldTerms(terms), radius);
 
-        private static List<(string, bool)> Snippet(string text, NormalizedText norm, IReadOnlyList<string> terms, int radius = 90)
+        private static List<(string, bool)> Snippet(string text, NormalizedText norm, List<string> terms, int radius = 90)
         {
             // 一致範囲を正規化後の文字列で探し、元の文字列の範囲に戻す
             var ranges = new List<(int Start, int End)>();
@@ -134,5 +134,9 @@ namespace rici7Sch.Services
             if (end < text.Length) Add("…", false);
             return parts;
         }
+
+        /// <summary>"..." で囲んだフレーズ、または空白以外の連続。</summary>
+        [GeneratedRegex("\"([^\"]+)\"|(\\S+)")]
+        private static partial Regex TokenRegex();
     }
 }

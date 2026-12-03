@@ -7,5 +7,9 @@
         "*.razor": "${capture}.razor.cs, ${capture}.razor.css",
         "appsettings.json": "appsettings.*.json",
         "*.csproj": "${capture}.csproj.user"
-    }
+    },
+    // コード分析の診断を、開いているファイルだけでなくソリューション全体について「問題」パネルに出す
+    // (重大度は .editorconfig で「警告」に上げている。Visual Studio のエラー一覧と同じものが出る)
+    "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution",
+    "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "fullSolution"
 }

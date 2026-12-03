@@ -1,0 +1,29 @@
+root = true
+
+# HelpSource/ の元資産 (HTML など) は Windows-1252 のため対象にしない
+[*.{cs,cshtml,csproj,slnx,json,md,py,yml,sh}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# ---------------------------------------------------------------- コード分析 (CA / SYSLIB)
+# Visual Studio は「提案」レベルの診断をエラー一覧の「メッセージ」に表示するが、
+# VS Code は「ヒント」(点線) として扱い、「問題」パネルにもビルド出力にも出さない。
+# 既定で有効なルールを「警告」に上げて、VS Code の「問題」とビルドの両方に出るようにする。
+# (例: CA1873 ログの引数の評価、CA1826 LINQ の代わりにインデクサー、SYSLIB1045 GeneratedRegex)
+dotnet_analyzer_diagnostic.category-Performance.severity = warning
+dotnet_analyzer_diagnostic.category-Usage.severity = warning
+dotnet_analyzer_diagnostic.category-Reliability.severity = warning
+dotnet_analyzer_diagnostic.category-Security.severity = warning
+dotnet_analyzer_diagnostic.category-Globalization.severity = warning
+dotnet_analyzer_diagnostic.category-Design.severity = warning
+dotnet_analyzer_diagnostic.category-Maintainability.severity = warning
+dotnet_analyzer_diagnostic.category-Interoperability.severity = warning
+dotnet_analyzer_diagnostic.category-SingleFile.severity = warning
+dotnet_analyzer_diagnostic.category-Documentation.severity = warning
+# Naming は上げない: 生成されるトピックのクラス名 (IDH_DDUPLEXModel) やテスト名の "_" で
+# CA1707 が大量に出るため (クラス名は元の RoboHelp のファイル名に合わせている)。

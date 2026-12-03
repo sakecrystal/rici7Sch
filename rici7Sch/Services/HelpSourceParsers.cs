@@ -7,7 +7,7 @@ namespace rici7Sch.Services
     /// RoboHelp のプロジェクトファイル (.lng / .glo / .brs / eHelp.xml) を読む関数群。
     /// どれもファイルがない・空・壊れている場合は空の値を返し、例外を投げない。
     /// </summary>
-    public static class HelpSourceParsers
+    public static partial class HelpSourceParsers
     {
         /// <summary>.lng を 2 つ重ねる (overlay の値が優先)。セクション名・キーは大文字小文字を区別しない。</summary>
         public static Dictionary<string, IReadOnlyDictionary<string, string>> Merge(
@@ -100,8 +100,11 @@ namespace rici7Sch.Services
         public static string? LoadFirstPage(string path)
         {
             if (!File.Exists(path)) return null;
-            var m = Regex.Match(File.ReadAllText(path), "FIRST-PAGE=\"([^\"]*)\"");
+            var m = FirstPageRegex().Match(File.ReadAllText(path));
             return m.Success && m.Groups[1].Value != "NOT-SET" ? m.Groups[1].Value : null;
         }
+
+        [GeneratedRegex("FIRST-PAGE=\"([^\"]*)\"")]
+        private static partial Regex FirstPageRegex();
     }
 }

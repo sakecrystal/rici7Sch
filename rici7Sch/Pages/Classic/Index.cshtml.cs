@@ -27,7 +27,7 @@ namespace rici7Sch.Pages.Classic
         {
             var first = source.FirstPage is not null ? Path.ChangeExtension(source.FirstPage, null) : null;
             StartTopic = new[] { Topic, first, "IDH_CONTENTS" }
-                .FirstOrDefault(t => t is not null && source.HasHtml(t)) ?? catalog.Sequence.FirstOrDefault() ?? "";
+                .FirstOrDefault(t => t is not null && source.HasHtml(t)) ?? (catalog.Sequence.Count > 0 ? catalog.Sequence[0] : "");
             var brs = source.BrowseSequences.FirstOrDefault(b => b.Topics.Count > 0);
             SequenceFromBrs = brs is not null;
             Sequence = brs?.Topics ?? catalog.Sequence;

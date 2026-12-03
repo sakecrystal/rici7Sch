@@ -10,6 +10,8 @@ namespace rici7Sch.Tests
     /// </summary>
     public class GeneratedTopicsTests
     {
+        private static readonly string[] KnownStylesheets = ["mshtmlExpNonbrand", "mshtmlExp2nd"];
+
         private static readonly string ProjectDir =
             Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "rici7Sch"));
 
@@ -52,7 +54,7 @@ namespace rici7Sch.Tests
             Assert.True(File.Exists(Path.Combine(ProjectDir, "HelpSource", model.SourceFile)), model.SourceFile);
             // スタイルシートは topics.json と一致
             Assert.Equal(topic.Stylesheet, model.Stylesheet);
-            Assert.Contains(model.Stylesheet, new[] { "mshtmlExpNonbrand", "mshtmlExp2nd" });
+            Assert.Contains(model.Stylesheet, KnownStylesheets);
             Assert.False(string.IsNullOrWhiteSpace(model.OriginalTitle));
 
             // 参照先・ポップアップ先はすべて実在のトピック

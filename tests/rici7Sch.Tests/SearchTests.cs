@@ -34,8 +34,8 @@ namespace rici7Sch.Tests
         [Fact]
         public void English_original_text_and_title_are_searchable()
         {
-            Assert.Equal("DUPLEX", _catalog.Search("both sides").First().Topic.Id);
-            Assert.Equal("MARGINS", _catalog.Search("margins").First().Topic.Id);
+            Assert.Equal("DUPLEX", _catalog.Search("both sides")[0].Topic.Id);
+            Assert.Equal("MARGINS", _catalog.Search("margins")[0].Topic.Id);
         }
 
         [Fact]
